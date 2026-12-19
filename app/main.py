@@ -1,15 +1,35 @@
 
+import os
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+# Add project root to Python's import path
+ROOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIR))
+
+# Load Streamlit Cloud secrets into environment variables
+try:
+    for key in ("LLM_API_KEY", "SEARCH_API_KEY"):
+        if key in st.secrets:
+            os.environ[key] = st.secrets[key]
+except FileNotFoundError:
+    pass
+
 from app.agent import generate_research_answer
 
+# Page configuration
 st.set_page_config(
     page_title="AI Research Agent",
     layout="wide"
 )
 
+# App heading
 st.title("AI Research Agent")
 st.caption("Research smarter. Search the web. Get cited answers.")
 
+# Research input
 question = st.text_area(
     "Your research question",
     placeholder="What would you like to research?",
