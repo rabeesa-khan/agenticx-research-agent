@@ -1,22 +1,30 @@
 # AI Research Agent
 
-An AI-powered research assistant that retrieves information from the web and generates structured, source-referenced answers using large language models.
+An AI-powered research assistant that searches the web, analyzes relevant information, and generates structured answers with source citations.
+
+## Live Demo
+
+**Try the application:**  
+https://agenticx-research-agent.streamlit.app/
 
 ## Overview
 
-The AI Research Agent takes a user's research question, retrieves relevant web results through Tavily, and uses Google Gemini to analyze the collected information and generate a research response.
+AI Research Agent is a tool-using research application built with Python, Streamlit, Google Gemini, and Tavily.
 
-The application also validates citation references and displays source information and execution performance metrics.
+It accepts a research question, retrieves relevant web results through Tavily, and uses Google Gemini to generate a structured answer based on the collected information.
+
+The application also validates citation references, displays source information, and tracks execution performance.
 
 ## Features
 
-- **Web Search:** Retrieves relevant search results using the Tavily Search API.
+- **Web Search:** Retrieves relevant web results using the Tavily Search API.
 - **AI-Powered Analysis:** Uses Google Gemini to generate structured research answers.
-- **Source Citations:** Includes numbered references such as `[1]` and `[2]`.
+- **Source Citations:** Includes numbered source references such as `[1]` and `[2]`.
 - **Citation Validation:** Checks whether citation numbers correspond to available sources.
 - **URL Normalization:** Normalizes URLs and filters duplicate search results.
+- **Research History:** Keeps recent research questions available during the current session.
 - **Performance Metrics:** Displays search duration, generation duration, total execution time, and source count.
-- **Interactive Interface:** Provides a simple research interface built with Streamlit.
+- **Interactive Dashboard:** Provides a redesigned dark-themed interface built with Streamlit.
 - **Error Handling:** Handles missing API keys, empty questions, and API generation failures.
 
 ## Technology Stack
@@ -46,9 +54,9 @@ agenticx-research-agent/
 ├── tests/
 │   └── test_agent.py
 │
-├── .env
 ├── .env.example
 ├── .gitignore
+├── requirements.txt
 ├── README.md
 └── test_agent.py
 ```
@@ -64,7 +72,7 @@ agenticx-research-agent/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/rabeesa-khan/agenticx-research-agent.git
 cd agenticx-research-agent
 ```
 
@@ -85,19 +93,21 @@ For Windows PowerShell:
 ### 4. Install dependencies
 
 ```bash
-pip install streamlit python-dotenv requests google-genai tavily-python
+pip install -r requirements.txt
 ```
 
 ### 5. Configure environment variables
 
-Create a `.env` file in the project root directory:
+Create a `.env` file in the project root directory using `.env.example` as a reference.
+
+Add your API keys:
 
 ```env
 LLM_API_KEY=your_gemini_api_key
 SEARCH_API_KEY=your_tavily_api_key
 ```
 
-Replace the placeholder values with your API keys.
+Replace the placeholder values with your own API keys.
 
 **Security:** Never commit your `.env` file or expose API keys publicly.
 
@@ -129,7 +139,7 @@ Run the test suite:
 python -m unittest discover -s tests -v
 ```
 
-Current test coverage includes:
+The current test suite contains six tests covering:
 
 - Valid citation references
 - Invalid citation references
@@ -138,12 +148,13 @@ Current test coverage includes:
 - URL normalization
 - URL fragment removal
 
-**Current test status:** 6 tests passed.
+**Previously verified test status:** 6 tests passed.
 
 ## Limitations
 
 - Citation validation checks reference numbers but does not independently verify whether each claim is supported by its cited source.
 - Answer quality depends on the relevance and reliability of retrieved search results.
+- Research history is session-based and is not permanently stored.
 - API rate limits and service availability can affect execution.
 - The application requires valid API credentials.
 
@@ -151,10 +162,17 @@ Current test coverage includes:
 
 - Semantic verification of citations
 - More advanced source relevance filtering
-- Research history and report export
+- Research report export
+- Persistent research history
 - Expanded automated test coverage
 - Improved handling of API failures
 
 ## Internship Project
 
 Developed as part of the **AgenticX AI Agents & Automation Internship**.
+
+**GitHub Repository:**  
+https://github.com/rabeesa-khan/agenticx-research-agent
+
+**Live Application:**  
+https://agenticx-research-agent.streamlit.app/
